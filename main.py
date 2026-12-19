@@ -3,6 +3,7 @@ from expense_manager import (
     view_expense,
     view_balance,
     set_starting_balance,
+    add_balance,
 )
 
 
@@ -13,7 +14,8 @@ def main():
         print("2. View expenses")
         print("3. View account balance")
         print("4. Set starting balance")
-        print("5. Exit")
+        print("5. Add money to balance")
+        print("6. Exit")
 
         choice = input("Enter your choice: ")
         if choice == "1":
@@ -25,6 +27,8 @@ def main():
         elif choice == "4":
             set_starting_balance()
         elif choice == "5":
+            add_balance()
+        elif choice == "6":
             print("Exiting program.")
             break
         else:

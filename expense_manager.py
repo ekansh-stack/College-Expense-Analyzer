@@ -82,6 +82,20 @@ def view_expense():
         )
 
 
+def add_balance():
+    init_files()
+    amount = float(input("Enter Amount to Add (Rs.): "))
+    new_balance = get_starting_balance() + amount
+
+    with open(ACCOUNT_FILE, mode="w", newline="", encoding="utf-8") as file:
+        writer = csv.writer(file)
+        writer.writerow(["starting_balance"])
+        writer.writerow([new_balance])
+
+    print("Balance Updated Successfully")
+    remaining = new_balance - sum(e["amount"] for e in load_expenses())
+    print("Amount left in account: Rs.", f"{remaining:.2f}")
+
 def view_balance():
     starting_balance = get_starting_balance()
     expenses = load_expenses()
