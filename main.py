@@ -1,0 +1,23 @@
+from expense_manager import add_expense, view_expense
+
+def main():
+    while True:
+        print("\n===== College Expense Analyzer =====")
+        print("1. Add expense")
+        print("2. View expenses")
+        print("3. Exit")
+
+        choice = input("Enter your choice: ")
+        if choice == "1":
+            add_expense()
+        elif choice == "2":
+            view_expense()
+        elif choice == "3":
+            print("Exiting program.")
+            break
+        else:
+            print("Invalid choice.")
+
+
+if __name__ == "__main__":
+    main()
